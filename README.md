@@ -1,0 +1,40 @@
+# PROYECTO CLIMA
+
+## ¿Qué es el proyecto clima?
+Es un programa de consola hecho en Python que consulta la temperatura y la velocidad del viento actuales de cualquier lugar del mundo, a partir de las coordenadas que escribe el usuario. Sirve como un proyecto de práctica personal para aprender a consumir una API, una práctica que era relativamente nueva (o bien, tenía muy poca noción al respecto) para mí al momento de iniciar con este proyecto.
+
+## ¿Qué puede hacer quien lo use?
+Al ejecutar el programa, el usuario puede:
+1. Escribir la latitud y la longitud de un lugar, en grados decimales.
+2. Ver la temperatura (°C) y la velocidad del viento (km/h) actuales de ese lugar.
+3. Elegir si quiere consultar otra ubicación o salir.
+
+El programa valida que los datos sean números y que estén dentro de los rangos permitidos (latitud de -90 a 90 y longitud de -180 a 180). También avisa si no hay conexión a internet.
+
+## ¿Cómo se puede ejecutar?
+Requiere Python 3.12 o superior (probado con Python 3.13 en Windows) y la librería `requests`. Desde la terminal, dentro de la carpeta del proyecto:
+
+```
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install requests
+python main.py
+```
+
+Las coordenadas se escriben en decimal, y el oeste y el sur llevan signo negativo. Por ejemplo, el centro de Monterrey es aproximadamente latitud `25.69` y longitud `-100.32`.
+
+## ¿De dónde vienen los datos?
+De la API gratuita de Open-Meteo (https://open-meteo.com/).
+Datos meteorológicos por [Open-Meteo.com](https://open-meteo.com/), bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Su uso gratuito es solo para fines no comerciales.
+
+## ¿Qué conceptos se usaron?
+Ciclos `while`, `try` y `except`, validación de datos, f-strings, la librería `requests`, peticiones HTTP GET, conversión de JSON a diccionario con `.json()`, diccionarios anidados, manejo de errores de conexión y entornos virtuales.
+
+## Historia del proyecto
+- **1 de diciembre:** Primera consulta a la API, personalizable y repetible. Validaciones y manejo de error de conexión.
+
+## Próximos pasos
+(A trabajar los próximos días...)
+- Separar el programa en funciones.
+- Revisar el código de estado de la respuesta y agregar un tiempo máximo de espera.
+- Ofrecer un menú de ciudades de Nuevo León, con la opción de ingresar coordenadas propias.
