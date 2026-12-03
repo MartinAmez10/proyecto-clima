@@ -28,13 +28,19 @@ De la API gratuita de Open-Meteo (https://open-meteo.com/).
 Datos meteorológicos por [Open-Meteo.com](https://open-meteo.com/), bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Su uso gratuito es solo para fines no comerciales.
 
 ## ¿Qué conceptos se usaron?
-Ciclos `while`, `try` y `except`, validación de datos, f-strings, la librería `requests`, peticiones HTTP GET, conversión de JSON a diccionario con `.json()`, diccionarios anidados, manejo de errores de conexión y entornos virtuales.
+Ciclos `while`, `try` y `except`, validación de datos, f-strings, la librería `requests`, peticiones HTTP GET, conversión de JSON a diccionario con `.json()`, diccionarios anidados, manejo de errores de conexión, entornos virtuales, funciones con parámetros y `return`, devolver varios valores (tuplas) y desempaquetarlos, `None` para indicar que no hay resultado y valores booleanos para controlar el ciclo.
+
+## Estructura del programa
+- `pedir_coordenadas()`: pide latitud y longitud, las valida y las devuelve.
+- `obtener_clima(latitude, longitude)`: consulta la API y devuelve los datos, o `None` si no hay conexión.
+- `mostrar_clima(datos_clima)`: arma el texto con la temperatura y el viento.
+- `preguntar_continuar()`: pregunta si se desea consultar otra ubicación y devuelve `True` o `False`.
 
 ## Historia del proyecto
 - **1 de diciembre:** Primera consulta a la API, personalizable y repetible. Validaciones y manejo de error de conexión.
+- **2 de diciembre:** Reorganización del programa en funciones.
 
 ## Próximos pasos
 (A trabajar los próximos días...)
-- Separar el programa en funciones.
 - Revisar el código de estado de la respuesta y agregar un tiempo máximo de espera.
 - Ofrecer un menú de ciudades de Nuevo León, con la opción de ingresar coordenadas propias.
