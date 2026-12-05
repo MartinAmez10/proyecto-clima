@@ -1,6 +1,39 @@
 import requests
 
 
+def menu_ciudades():
+    while True:
+        try:
+            opcion = int(input("Seleccione la ciudad de la cual desea consultar datos:\n1.- Monterrey\n2.- Guadalupe\n3.- San Nicolás\n4.- Juárez\n5.- San Pedro\n6.- Ubicación personalizada\n"))
+            if opcion == 1:
+                latitude = 25.6714
+                longitude = -100.3086
+                return latitude, longitude
+            elif opcion == 2:
+                latitude = 25.6716
+                longitude = -100.2145
+                return latitude, longitude
+            elif opcion == 3:
+                latitude = 25.7417
+                longitude = -100.3022
+                return latitude, longitude
+            elif opcion == 4:
+                latitude = 25.6473
+                longitude = -100.0945
+                return latitude, longitude
+            elif opcion == 5:
+                latitude = 25.6643
+                longitude = -100.4023
+                return latitude, longitude
+            elif opcion == 6:
+                latitude,longitude = pedir_coordenadas()
+                return latitude,longitude
+            else:
+                print("Opción no válida. Vuelva a intentarlo.")
+        except ValueError:
+            print("Ingrese un valor válido.")
+
+
 def pedir_coordenadas():
     while True:
         try:
@@ -39,7 +72,7 @@ def preguntar_continuar():
 
 querer_continuar = True
 while querer_continuar is True:
-    latitude,longitude = pedir_coordenadas()
+    latitude,longitude = menu_ciudades()
     try:
         clima_obtenido = obtener_clima(latitude,longitude)
         respuesta_clima = mostrar_clima(clima_obtenido)
@@ -51,7 +84,7 @@ while querer_continuar is True:
         print("Error de conexión.")
         break
     except requests.HTTPError:
-        print("Error de codigo.")
+        print("Error de código.")
         break
     except requests.RequestException:
         print("Ha ocurrido un error.")
