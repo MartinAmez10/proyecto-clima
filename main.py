@@ -1,33 +1,28 @@
 import requests
 
+menu_ciudad = [{"ciudad" : "Monterrey", "latitude":25.6714, "longitude":-100.3086},
+               {"ciudad" : "Guadalupe", "latitude":25.6716, "longitude":-100.2145},
+               {"ciudad" : "San Nicolás", "latitude":25.7417, "longitude":-100.3022},
+               {"ciudad" : "Juárez", "latitude":25.6473, "longitude":-100.0945},
+               {"ciudad" : "San Pedro", "latitude":25.6643, "longitude":-100.4023}]
 
 def menu_ciudades():
     while True:
         try:
-            opcion = int(input("Seleccione la ciudad de la cual desea consultar datos:\n1.- Monterrey\n2.- Guadalupe\n3.- San Nicolás\n4.- Juárez\n5.- San Pedro\n6.- Ubicación personalizada\n"))
-            if opcion == 1:
-                latitude = 25.6714
-                longitude = -100.3086
-                return latitude, longitude
-            elif opcion == 2:
-                latitude = 25.6716
-                longitude = -100.2145
-                return latitude, longitude
-            elif opcion == 3:
-                latitude = 25.7417
-                longitude = -100.3022
-                return latitude, longitude
-            elif opcion == 4:
-                latitude = 25.6473
-                longitude = -100.0945
-                return latitude, longitude
-            elif opcion == 5:
-                latitude = 25.6643
-                longitude = -100.4023
-                return latitude, longitude
-            elif opcion == 6:
-                latitude,longitude = pedir_coordenadas()
-                return latitude,longitude
+            print("Ciudades registradas:")
+            for indice, ciudad in enumerate(menu_ciudad, start=1):
+                print(f"{indice}.- {ciudad["ciudad"]}")
+            print(f"{len(menu_ciudad)+1}.- Ingresar coordenadas propias.")
+            opcion = int(input("Seleccione la ciudad de la cual desea consultar datos:\n"))
+            if 1 <= opcion <= len(menu_ciudad):
+                nombre = menu_ciudad[opcion-1]["ciudad"]
+                latitude = menu_ciudad[opcion-1]["latitude"]
+                longitude = menu_ciudad[opcion-1]["longitude"]
+                return nombre, latitude, longitude
+            elif opcion == len(menu_ciudad) + 1:
+                nombre = "Ubicación personalizada"
+                latitude, longitude = pedir_coordenadas()
+                return nombre, latitude, longitude
             else:
                 print("Opción no válida. Vuelva a intentarlo.")
         except ValueError:
@@ -40,7 +35,7 @@ def pedir_coordenadas():
             latitude = float(input("Ingrese la latitud:\n"))
             longitude = float(input("Ingrese la longitud:\n"))
             if (latitude>=-90 and latitude<= 90) and (longitude>=-180 and longitude<=180):
-                return latitude,longitude
+                return latitude, longitude
             else:
                 print("Escriba un valor dentro de los rangos admitidos.\n(Latitud de -90 a 90, Longitud de -180 a 180)")
         except ValueError:
@@ -53,8 +48,8 @@ def obtener_clima(latitude,longitude):
     datos_clima = respuesta.json()
     return datos_clima
 
-def mostrar_clima(datos_clima):
-    return f"Temperatura: {datos_clima["current"]["temperature_2m"]} °C\nVelocidad del viento: {datos_clima["current"]["wind_speed_10m"]} km/h"
+def mostrar_clima(nombre,datos_clima):
+    return f"Temperatura actual en {nombre}:\nTemperatura: {datos_clima["current"]["temperature_2m"]} °C\nVelocidad del viento: {datos_clima["current"]["wind_speed_10m"]} km/h"
 
 def preguntar_continuar():
     while True:
@@ -72,10 +67,10 @@ def preguntar_continuar():
 
 querer_continuar = True
 while querer_continuar is True:
-    latitude,longitude = menu_ciudades()
+    nombre, latitude, longitude = menu_ciudades()
     try:
         clima_obtenido = obtener_clima(latitude,longitude)
-        respuesta_clima = mostrar_clima(clima_obtenido)
+        respuesta_clima = mostrar_clima(nombre,clima_obtenido)
         print(respuesta_clima)
     except requests.Timeout:
         print("Excedido el tiempo limite de la solicitud.")
