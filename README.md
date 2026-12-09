@@ -26,6 +26,12 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
+Si PowerShell muestra un error al activar el entorno virtual (la ejecución de scripts está deshabilitada), ejecuta esto en esa misma ventana y vuelve a activarlo. El permiso solo dura mientras la ventana esté abierta:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
 En la opción de ubicación personalizada, las coordenadas se escriben en decimal, y el oeste y el sur llevan signo negativo. Por ejemplo, el centro de Monterrey es aproximadamente latitud `25.69` y longitud `-100.32`.
 
 ## ¿De dónde vienen los datos?
