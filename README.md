@@ -34,7 +34,7 @@ De la API gratuita de Open-Meteo (https://open-meteo.com/).
 Datos meteorológicos por [Open-Meteo.com](https://open-meteo.com/), bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Su uso gratuito es solo para fines no comerciales.
 
 ## ¿Qué conceptos se usaron?
-Ciclos `while`, `try` y `except`, validación de datos, f-strings, listas y diccionarios, listas de diccionarios, acceso a elementos mediante índices y claves, `enumerate()`, `len()`, la librería `requests`, peticiones HTTP GET, conversión de JSON a diccionario con `.json()`, diccionarios anidados, entornos virtuales, funciones con parámetros y `return`, funciones que llaman a otras funciones, devolver varios valores (tuplas) y desempaquetarlos, valores booleanos para controlar el ciclo, `timeout` en las peticiones, revisión del código de estado con `raise_for_status()` y excepciones de `requests` (`Timeout`, `ConnectionError`, `HTTPError` y `RequestException`).
+Ciclos `while`, `try` y `except`, validación de datos, f-strings, listas y diccionarios, listas de diccionarios, constantes, acceso a elementos mediante índices y claves, `enumerate()`, `len()`, la librería `requests`, peticiones HTTP GET, conversión de JSON a diccionario con `.json()`, diccionarios anidados, entornos virtuales, funciones con parámetros y `return`, funciones que llaman a otras funciones, devolver varios valores (tuplas) y desempaquetarlos, valores booleanos para controlar el ciclo, `timeout` en las peticiones, revisión del código de estado con `raise_for_status()` y excepciones de `requests` (`Timeout`, `ConnectionError`, `HTTPError` y `RequestException`).
 
 ## Estructura del programa
 - `menu_ciudades()`: muestra dinámicamente las ciudades registradas, valida la opción seleccionada y devuelve el nombre de la ubicación, la latitud y la longitud. Para una ubicación personalizada utiliza `pedir_coordenadas()`.
@@ -49,6 +49,7 @@ Ciclos `while`, `try` y `except`, validación de datos, f-strings, listas y dicc
 - **3 de diciembre:** Manejo de errores de la API.
 - **4 de diciembre:** Menú de cinco municipios de Nuevo León con opción de ubicación personalizada.
 - **7 de diciembre:** Menú dinámico con lista de diccionarios y visualización del nombre de la ubicación.
+- **8 de diciembre:** Pulido del código, nombres, comillas y condición del ciclo.
 
 ## Próximos pasos
 - Explorar la incorporación de nuevas funcionalidades, como mostrar la fecha y hora de la consulta.

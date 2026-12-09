@@ -1,25 +1,25 @@
 import requests
 
-menu_ciudad = [{"ciudad" : "Monterrey", "latitude":25.6714, "longitude":-100.3086},
-               {"ciudad" : "Guadalupe", "latitude":25.6716, "longitude":-100.2145},
-               {"ciudad" : "San Nicolás", "latitude":25.7417, "longitude":-100.3022},
-               {"ciudad" : "Juárez", "latitude":25.6473, "longitude":-100.0945},
-               {"ciudad" : "San Pedro", "latitude":25.6643, "longitude":-100.4023}]
+CIUDADES = [{"ciudad" : "Monterrey", "latitude":25.6714, "longitude":-100.3086},
+            {"ciudad" : "Guadalupe", "latitude":25.6716, "longitude":-100.2145},
+            {"ciudad" : "San Nicolás", "latitude":25.7417, "longitude":-100.3022},
+            {"ciudad" : "Juárez", "latitude":25.6473, "longitude":-100.0945},
+            {"ciudad" : "San Pedro", "latitude":25.6643, "longitude":-100.4023}]
 
 def menu_ciudades():
     while True:
         try:
             print("Ciudades registradas:")
-            for indice, ciudad in enumerate(menu_ciudad, start=1):
-                print(f"{indice}.- {ciudad["ciudad"]}")
-            print(f"{len(menu_ciudad)+1}.- Ingresar coordenadas propias.")
+            for indice, ciudad in enumerate(CIUDADES, start=1):
+                print(f"{indice}.- {ciudad['ciudad']}")
+            print(f"{len(CIUDADES)+1}.- Ingresar coordenadas propias.")
             opcion = int(input("Seleccione la ciudad de la cual desea consultar datos:\n"))
-            if 1 <= opcion <= len(menu_ciudad):
-                nombre = menu_ciudad[opcion-1]["ciudad"]
-                latitude = menu_ciudad[opcion-1]["latitude"]
-                longitude = menu_ciudad[opcion-1]["longitude"]
+            if 1 <= opcion <= len(CIUDADES):
+                nombre = CIUDADES[opcion-1]["ciudad"]
+                latitude = CIUDADES[opcion-1]["latitude"]
+                longitude = CIUDADES[opcion-1]["longitude"]
                 return nombre, latitude, longitude
-            elif opcion == len(menu_ciudad) + 1:
+            elif opcion == len(CIUDADES) + 1:
                 nombre = "Ubicación personalizada"
                 latitude, longitude = pedir_coordenadas()
                 return nombre, latitude, longitude
@@ -49,7 +49,7 @@ def obtener_clima(latitude,longitude):
     return datos_clima
 
 def mostrar_clima(nombre,datos_clima):
-    return f"Temperatura actual en {nombre}:\nTemperatura: {datos_clima["current"]["temperature_2m"]} °C\nVelocidad del viento: {datos_clima["current"]["wind_speed_10m"]} km/h"
+    return f"Temperatura actual en {nombre}:\nTemperatura: {datos_clima['current']['temperature_2m']} °C\nVelocidad del viento: {datos_clima['current']['wind_speed_10m']} km/h"
 
 def preguntar_continuar():
     while True:
@@ -66,7 +66,7 @@ def preguntar_continuar():
             print("Ingrese un valor válido.")
 
 querer_continuar = True
-while querer_continuar is True:
+while querer_continuar:
     nombre, latitude, longitude = menu_ciudades()
     try:
         clima_obtenido = obtener_clima(latitude,longitude)
